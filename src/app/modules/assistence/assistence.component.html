@@ -1,0 +1,208 @@
+<menuCustom></menuCustom>
+
+<main class="w-full min-h-screen flex flex-col items-center justify-start bg-[#1b1b1b] pt-20 pb-8 px-4">
+
+    <section *ngIf="!showTickets && !showEmail && !showTicketsAssistence"
+        class="flex flex-col items-center justify-start w-full max-w-4xl px-0 sm:px-8 lg:px-16 mb-8">
+
+        <h3 class="font-bold text-3xl sm:text-4xl my-4 text-white text-center">
+            Servizio Assistenza
+        </h3>
+
+        <div class="w-full flex flex-col items-center justify-center mt-6 gap-4">
+
+            <div class="flex flex-col sm:flex-row items-center justify-center w-full gap-4 px-2 sm:px-0">
+                <button (click)="showEmailSection()"
+                    class="btn border w-full sm:w-auto px-6 sm:px-10 py-2 rounded-lg text-gray-200 border-gray-700 hover:bg-gray-700 hover:text-white hover:scale-105 hover:shadow-lg transition-all duration-300 ease-in-out text-sm sm:text-base">
+                    Utente
+                </button>
+
+                <button (click)="showTicketAssistenceSection()"
+                    class="btn border w-full sm:w-auto px-6 sm:px-10 py-2 rounded-lg text-white border-indigo-600 bg-indigo-600 hover:bg-indigo-700 hover:scale-105 hover:shadow-lg transition-all duration-300 ease-in-out text-sm sm:text-base">
+                    Assistenza
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section *ngIf="showEmail"
+        class="flex flex-col items-center justify-start w-full max-w-4xl px-0 sm:px-8 lg:px-16 mb-8">
+
+        <h3 class="font-bold text-3xl sm:text-4xl my-4 text-white text-center">
+            Servizio Assistenza
+        </h3>
+
+        <div class="w-full flex flex-col items-center justify-center mt-6 gap-4 px-2 sm:px-0">
+
+            <div class="flex flex-col items-center w-full gap-4">
+
+                <p class="text-gray-400 mb-2 text-center text-sm sm:text-base">Inserisci la tua email per accedere alle
+                    tue segnalazioni</p>
+
+                <form class="w-full sm:w-3/4" (ngSubmit)="serchTickets()">
+                    <label
+                        class="input bg-[#171717] flex items-center rounded-lg px-3 py-2 mt-4 w-full gap-2 text-white border border-gray-700 focus-within:border-indigo-600 focus-within:ring-1 focus-within:ring-indigo-600 transition-all duration-200">
+                        <svg class="h-5 w-5 opacity-50 mr-2 text-gray-400" xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24">
+                            <g stroke-linejoin="round" stroke-linecap="round" stroke-width="2.5" fill="none"
+                                stroke="currentColor">
+                                <circle cx="11" cy="11" r="8"></circle>
+                                <path d="m21 21-4.3-4.3"></path>
+                            </g>
+                        </svg>
+
+                        <input type="email" name="emailInput" required placeholder="Inserisci la tua email"
+                            [(ngModel)]="userEmail"
+                            class="flex-1 bg-transparent text-white outline-none placeholder-gray-500 text-sm sm:text-base" />
+
+                        <button type="submit"
+                            class="bg-indigo-600 hover:bg-indigo-700 text-white p-1 rounded-md transition-all duration-200 flex items-center justify-center h-full">
+                            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                                stroke="currentColor" class="w-5 h-5">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M12 5l7 7-7 7" />
+                            </svg>
+                        </button>
+
+                    </label>
+
+                </form>
+
+                <button (click)="hideEmailSection()"
+                    class="mt-4 sm:mt-6 px-6 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-800 transition-all duration-200 border border-gray-700 text-sm sm:text-base">
+                    Torna Indietro
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <section *ngIf="showTickets" class="w-full max-w-4xl p-4 sm:p-8 bg-[#171717] rounded-xl shadow-2xl mb-8">
+
+        <h3
+            class="text-white text-xl sm:text-2xl font-bold mb-6 border-b border-gray-700 pb-3 flex items-center justify-between">
+            I Tuoi Ticket Aperti 💬
+            <span class="text-gray-400 text-sm sm:text-base font-normal">Totale: {{ tickets.length }}</span>
+        </h3>
+
+        <div class="flex flex-col gap-3 max-h-[70vh] overflow-y-auto pr-2">
+
+            <!-- Spinner mentre carica -->
+            <div *ngIf="loading" class="flex justify-center items-center py-8">
+                <div class="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-600"></div>
+            </div>
+
+            <!-- Iterazione ticket -->
+            <div *ngFor="let item of tickets" class="bg-gray-800 p-3 sm:p-4 rounded-lg flex items-start justify-between 
+                        hover:bg-gray-700 transition-colors duration-200 cursor-pointer"
+                [routerLink]="['/chatAssistence', item.idTicket]">
+
+                <div class="flex flex-col gap-1 pr-2 sm:pr-4 min-w-0">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <p class="text-indigo-400 font-bold text-sm sm:text-base">Ticket #{{ item.idTicket }}</p>
+                    </div>
+
+                    <p class="text-gray-300 text-xs sm:text-sm mt-1 truncate max-w-[calc(100vw-120px)] sm:max-w-md">
+                        {{ item.description }}
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-end text-right justify-between h-full pl-2 sm:pl-0">
+                    <span class="text-xs text-gray-500 whitespace-nowrap">Aggiornato: {{ item.created_at |
+                        date:'shortTime'
+                        }}</span>
+
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 mt-2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                    </svg>
+                </div>
+
+            </div>
+
+
+            <!-- Messaggio se nessun ticket -->
+            <div *ngIf="!loading && tickets.length === 0"
+                class="text-center p-6 sm:p-8 text-gray-500 bg-gray-800 rounded-lg mt-4 border border-gray-700 text-sm sm:text-base">
+                Non ci sono ticket aperti per questa email.
+            </div>
+
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-gray-700 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <button (click)="hideEmailSection()"
+                class="w-full sm:w-auto px-6 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-800 transition-all duration-200 border border-gray-700 text-sm sm:text-base">
+                Torna all'inizio
+            </button>
+
+            <button onclick="my_modal_3.showModal()"
+                class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg transition-all duration-200 text-sm sm:text-base">
+                + Nuovo Ticket
+            </button>
+        </div>
+
+    </section>
+
+    <section *ngIf="showTicketsAssistence" class="w-full max-w-4xl p-4 sm:p-8 bg-[#171717] rounded-xl shadow-2xl mb-8">
+
+        <h3
+            class="text-white text-xl sm:text-2xl font-bold mb-6 border-b border-gray-700 pb-3 flex items-center justify-between">
+            Segnalazioni aperte
+            <span class="text-gray-400 text-sm sm:text-base font-normal">Totale: {{ tickets.length }}</span>
+        </h3>
+
+        <div class="flex flex-col gap-3 max-h-[70vh] overflow-y-auto pr-2">
+
+            <!-- Spinner mentre carica -->
+            <div *ngIf="loading" class="flex justify-center items-center py-8">
+                <div class="animate-spin rounded-full h-8 w-8 border-t-2 border-b-2 border-indigo-600"></div>
+            </div>
+
+            <!-- Iterazione ticket -->
+            <div *ngFor="let item of assistenceTicket" class="bg-gray-800 p-3 sm:p-4 rounded-lg flex items-start justify-between 
+                        hover:bg-gray-700 transition-colors duration-200 cursor-pointer"
+                [routerLink]="['/operatorChat', item.idTicket]">
+
+                <div class="flex flex-col gap-1 pr-2 sm:pr-4 min-w-0">
+                    <div class="flex items-center gap-3 flex-wrap">
+                        <p class="text-indigo-400 font-bold text-sm sm:text-base">Ticket #{{ item.idTicket }}</p>
+                    </div>
+
+                    <p class="text-gray-300 text-xs sm:text-sm mt-1 truncate max-w-[calc(100vw-120px)] sm:max-w-md">
+                        {{ item.object }}
+                    </p>
+                </div>
+
+                <div class="flex flex-col items-end text-right justify-between h-full pl-2 sm:pl-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-4 h-4 sm:w-5 sm:h-5 text-gray-400 mt-2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="m8.25 4.5 7.5 7.5-7.5 7.5" />
+                    </svg>
+                </div>
+
+            </div>
+
+
+            <!-- Messaggio se nessun ticket -->
+            <div *ngIf="!loading && assistenceTicket.length === 0"
+                class="text-center p-6 sm:p-8 text-gray-500 bg-gray-800 rounded-lg mt-4 border border-gray-700 text-sm sm:text-base">
+                Non ci sono ticket aperti per questa email.
+            </div>
+
+        </div>
+
+        <div class="mt-8 pt-4 border-t border-gray-700 flex flex-col sm:flex-row justify-between items-center gap-4">
+            <button (click)="hideAssistenceSection()"
+                class="w-full sm:w-auto px-6 py-2 bg-gray-700 text-white rounded-lg hover:bg-gray-800 transition-all duration-200 border border-gray-700 text-sm sm:text-base">
+                Torna all'inizio
+            </button>
+
+            <button onclick="my_modal_3.showModal()"
+                class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2 rounded-lg transition-all duration-200 text-sm sm:text-base">
+                + Nuovo Ticket
+            </button>
+        </div>
+
+    </section>
+
+
+</main>
+<footerCustom></footerCustom>

@@ -1,0 +1,189 @@
+<div class="navbar bg-[#171717] shadow-sm">
+    <div class="navbar-start">
+        <div class="dropdown">
+            <div tabindex="0" role="button" class="btn btn-ghost btn-circle">
+                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24"
+                    stroke="currentColor">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h7" />
+                </svg>
+            </div>
+            <ul tabindex="-1"
+                class="menu menu-sm dropdown-content bg-[#171717] border border-solid border-black rounded-box z-1 mt-3 w-52 p-2 shadow">
+                <li>
+                    <a [routerLink]="['/assistence']" routerLinkActive="text-indigo-400 font-bold bg-gray-800">
+                        Assistence
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="navbar-end">
+        <button
+            class="px-4 py-2 rounded-lg bg-indigo-600 text-white font-semibold border border-indigo-600 hover:bg-indigo-700 hover:scale-[1.02] transition-all duration-300 shadow-lgtext-sm"
+            onclick="my_modal_3.showModal()">
+            Contattaci
+        </button>
+    </div>
+</div>
+
+
+<dialog id="my_modal_3" class="modal modal-bottom sm:modal-middle backdrop-blur-sm bg-black bg-opacity-60">
+    <div
+        class="modal-box bg-[#1b1b1b] text-white p-0 rounded-lg shadow-2xl border border-gray-700 w-full sm:max-w-xl md:max-w-2xl lg:max-w-3xl">
+
+        <div class="flex items-center justify-between p-4 border-b border-gray-700">
+            <h3 class="font-bold text-xl md:text-2xl text-white">Ricevi Supporto 🧑‍💻</h3>
+            <form method="dialog">
+                <button
+                    class="btn btn-sm btn-circle bg-transparent text-gray-400 hover:text-white hover:bg-gray-700 transition duration-200 border-0 text-lg">✕</button>
+            </form>
+        </div>
+
+        <form class="p-4 sm:p-6 flex flex-col gap-5" [formGroup]="RequestForm" (ngSubmit)="openTicket()">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div>
+                    <label
+                        class="flex items-center gap-3 bg-[#171717] p-3 rounded-lg border border-gray-700 focus-within:ring-1 focus-within:ring-indigo-600 focus-within:border-indigo-600 transition-all duration-200"
+                        [class.border-red-500]="RequestForm.get('name')?.invalid && RequestForm.get('name')?.touched">
+                        <svg class="h-5 w-5 opacity-70 text-gray-400" xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24">
+                        </svg>
+                        <input type="text" placeholder="Name" formControlName="name"
+                            class="flex-grow bg-transparent outline-none placeholder-gray-500 text-white text-sm" />
+                    </label>
+                    <div *ngIf="RequestForm.get('name')?.invalid && RequestForm.get('name')?.touched"
+                        class="text-red-500 text-xs mt-1 px-1">
+                        <span *ngIf="RequestForm.get('name')?.errors?.['required']">Il nome è obbligatorio.</span>
+                        <span *ngIf="RequestForm.get('name')?.errors?.['minlength']">Il nome è troppo corto.</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label
+                        class="flex items-center gap-3 bg-[#171717] p-3 rounded-lg border border-gray-700 focus-within:ring-1 focus-within:ring-indigo-600 focus-within:border-indigo-600 transition-all duration-200"
+                        [class.border-red-500]="RequestForm.get('surname')?.invalid && RequestForm.get('surname')?.touched">
+                        <svg class="h-5 w-5 opacity-70 text-gray-400" xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24">
+                        </svg>
+                        <input type="text" placeholder="Surname" formControlName="surname"
+                            class="flex-grow bg-transparent outline-none placeholder-gray-500 text-white text-sm" />
+                    </label>
+                    <div *ngIf="RequestForm.get('surname')?.invalid && RequestForm.get('surname')?.touched"
+                        class="text-red-500 text-xs mt-1 px-1">
+                        <span *ngIf="RequestForm.get('surname')?.errors?.['required']">Il cognome è obbligatorio.</span>
+                        <span *ngIf="RequestForm.get('surname')?.errors?.['minlength']">Il cognome è troppo
+                            corto.</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+
+                <div>
+                    <label
+                        class="flex items-center gap-3 bg-[#171717] p-3 rounded-lg border border-gray-700 focus-within:ring-1 focus-within:ring-indigo-600 focus-within:border-indigo-600 transition-all duration-200"
+                        [class.border-red-500]="RequestForm.get('object')?.invalid && RequestForm.get('object')?.touched">
+                        <svg class="h-5 w-5 opacity-70 text-gray-400" xmlns="http://www.w3.org/2000/svg" fill="none"
+                            viewBox="0 0 24 24" stroke="currentColor">
+                        </svg>
+                        <input type="text" placeholder="Object Request" formControlName="object"
+                            class="flex-grow bg-transparent outline-none placeholder-gray-500 text-white text-sm" />
+                    </label>
+                    <div *ngIf="RequestForm.get('object')?.invalid && RequestForm.get('object')?.touched"
+                        class="text-red-500 text-xs mt-1 px-1">
+                        <span *ngIf="RequestForm.get('object')?.errors?.['required']">L'oggetto è obbligatorio.</span>
+                        <span *ngIf="RequestForm.get('object')?.errors?.['minlength']">L'oggetto è troppo corto (min 3
+                            caratteri).</span>
+                    </div>
+                </div>
+
+                <div>
+                    <label
+                        class="flex items-center gap-3 bg-[#171717] p-3 rounded-lg border border-gray-700 focus-within:ring-1 focus-within:ring-indigo-600 focus-within:border-indigo-600 transition-all duration-200"
+                        [class.border-red-500]="RequestForm.get('email')?.invalid && RequestForm.get('email')?.touched">
+                        <svg class="h-5 w-5 opacity-70 text-gray-400" xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 24 24">
+                        </svg>
+                        <input type="email" placeholder="Email" formControlName="email"
+                            class="flex-grow bg-transparent outline-none placeholder-gray-500 text-white text-sm" />
+                    </label>
+                    <div *ngIf="RequestForm.get('email')?.invalid && RequestForm.get('email')?.touched"
+                        class="text-red-500 text-xs mt-1 px-1">
+                        <span *ngIf="RequestForm.get('email')?.errors?.['required']">L'email è obbligatoria.</span>
+                        <span *ngIf="RequestForm.get('email')?.errors?.['email']">Inserisci un formato email
+                            valido.</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div>
+                <textarea
+                    class="bg-[#171717] w-full h-32 resize-y p-3 placeholder-gray-500 border border-gray-700 rounded-lg text-white text-sm focus:outline-none focus:ring-1 focus:ring-indigo-600 focus:border-indigo-600 transition-all duration-200"
+                    placeholder="Descrivi dettagliatamente il tuo problema o la tua richiesta..." maxlength="500"
+                    formControlName="description"
+                    [class.border-red-500]="RequestForm.get('description')?.invalid && RequestForm.get('message')?.touched"></textarea>
+                <div *ngIf="RequestForm.get('description')?.invalid && RequestForm.get('message')?.touched"
+                    class="text-red-500 text-xs mt-1 px-1">
+                    <span *ngIf="RequestForm.get('description')?.errors?.['required']">Il messaggio è obbligatorio.</span>
+                    <span *ngIf="RequestForm.get('description')?.errors?.['minlength']">Il messaggio è troppo corto (min 10
+                        caratteri).</span>
+                </div>
+            </div>
+
+            <div
+                class="relative flex flex-col items-center justify-center w-full p-6 border-2 border-dashed border-gray-600 rounded-lg text-gray-400 cursor-pointer hover:border-indigo-500 hover:text-indigo-400 transition-all duration-200">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                    stroke="currentColor" class="w-8 h-8 mb-2">
+                    <path stroke-linecap="round" stroke-linejoin="round"
+                        d="M12 16.5V9.75m0 0l3.75 3.75M12 9.75L8.25 13.5m-3.75 6.75h14.25a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0018.75 4.5H5.25A2.25 2.25 0 003 6.75v10.5a2.25 2.25 0 002.25 2.25z" />
+                </svg>
+                <p class="text-center text-sm font-medium">Trascina qui un file o <span
+                        class="text-indigo-400 hover:underline">clicca per selezionarlo</span></p>
+                <input type="file" multiple class="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
+                    (change)="onFileChange($event)" />
+            </div>
+
+            <div *ngIf="files.length > 0" class="flex flex-col gap-2 mt-[-10px]">
+                <div *ngFor="let file of files; let i = index"
+                    class="flex items-center justify-between p-2 bg-gray-800 rounded-lg border border-gray-700">
+
+                    <div class="flex items-center gap-2 overflow-hidden">
+                        <svg class="h-5 w-5 text-indigo-400 flex-shrink-0" xmlns="http://www.w3.org/2000/svg"
+                            fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round"
+                                d="M18.375 7.5a1.125 1.125 0 011.125 1.125v12.75A1.125 1.125 0 0118.375 22h-12.75A1.125 1.125 0 014.5 20.875v-12.75A1.125 1.125 0 015.625 7.5h12.75zM12 6.75a3 3 0 100-6 3 3 0 000 6z" />
+                        </svg>
+
+                        <span class="text-white text-sm truncate">{{ file.name }}</span>
+                        <span class="text-gray-400 text-xs ml-2 flex-shrink-0"> ({{ (file.size / 1024 / 1024).toFixed(2)
+                            }} MB)</span>
+                    </div>
+
+                    <button type="button" (click)="removeFile(i)"
+                        class="text-red-400 hover:text-red-500 transition-colors duration-200 focus:outline-none ml-3 flex-shrink-0">
+                        <svg class="h-5 w-5" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"
+                            stroke-width="1.5" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row items-center justify-center w-full gap-4 mt-2">
+                <button type="submit" [disabled]="RequestForm.invalid"
+                    class="w-full sm:w-1/2 px-8 py-2.5 rounded-lg text-white bg-indigo-600 border border-indigo-600 hover:bg-indigo-700 hover:scale-[1.01] transition-all duration-300 font-semibold text-base shadow-md disabled:opacity-50 disabled:cursor-not-allowed">
+                    Invia Richiesta 🚀
+                </button>
+                <button type="reset"
+                    class="w-full sm:w-1/2 px-8 py-2.5 rounded-lg text-white bg-gray-700 border border-gray-700 hover:bg-gray-800 hover:scale-[1.01] transition-all duration-300 font-semibold text-base shadow-md">
+                    Cancella
+                </button>
+            </div>
+        </form>
+
+    </div>
+</dialog>

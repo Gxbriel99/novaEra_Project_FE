@@ -1,0 +1,71 @@
+<main class="bg-[#1b1b1b] w-full h-screen flex flex-col">
+    <div class="w-full h-full bg-[#171717] flex flex-col flex-grow">
+
+        <div
+            class="text-white text-lg sm:text-xl font-bold px-3 py-3 border-b border-gray-700 flex items-center justify-start bg-gray-800 sticky top-0 z-10 flex-shrink-0">
+
+            <button [routerLink]="['/assistence']" class="text-gray-400 hover:text-white transition duration-200 mr-3">
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                    stroke="currentColor" class="w-5 h-5">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+                </svg>
+            </button>
+
+            <span class="text-sm sm:text-lg flex-grow truncate">Ticket #1234 - Supporto Tecnico</span>
+
+            <span
+                class="text-xs font-normal text-indigo-400 border border-indigo-600 px-2 py-0.5 rounded-full whitespace-nowrap ml-auto">Aperto</span>
+        </div>
+
+        <div class="flex-grow overflow-y-auto px-4 py-3 sm:p-4 space-y-4">
+        
+            <ng-container *ngFor="let item of chat">
+        
+                <div *ngIf="item.message" class="flex justify-start">
+                    <div class="bg-gray-800 text-gray-200 p-3 rounded-t-xl rounded-br-xl max-w-[90%] text-sm shadow-md">
+                        <p>{{ item.message }}</p>
+                    </div>
+                </div>
+        
+                <div *ngIf="item.response" class="flex justify-end">
+                    <div class="bg-indigo-600 text-white p-3 rounded-t-xl rounded-bl-xl max-w-[90%] text-sm shadow-md">
+                        <p>{{ item.response }}</p>
+                    </div>
+                </div>
+            </ng-container>
+        
+        </div>
+
+        <div class="p-3 border-t border-gray-700 bg-gray-800 flex-shrink-0">
+
+            <div class="flex gap-2 items-center">
+
+                <input type="file" multiple #fileInput class="hidden" (change)="onFileSelected($event)">
+
+                <button (click)="fileInput.click()"
+                    class="btn border h-10 w-10 rounded-lg text-gray-200 border-gray-700 bg-gray-700 hover:bg-gray-600 transition duration-300 flex-shrink-0 p-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+                        stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M18.375 12.738l-7.762 7.762-2.325-2.325 7.762-7.762zM21.75 6.75l-4.25-4.25c-.777-.777-2.039-.777-2.816 0l-10 10c-.777.777-1.777 2.039 0 2.816l4.25 4.25c.777.777 2.039.777 2.816 0l10-10c.777-.777.777-2.039 0-2.816z" />
+                    </svg>
+                </button>
+
+                <input type="text" placeholder="Scrivi..."  [(ngModel)]="newMessage"
+                    class="flex-grow bg-gray-700 text-white rounded-lg px-3 py-2 border border-gray-600 focus:outline-none focus:border-indigo-600 focus:ring-1 focus:ring-indigo-600 placeholder-gray-400 text-sm" />
+
+                <button (click)="sendResponse()"
+                    class="btn w-auto h-10 px-3 py-1 rounded-lg text-white border-indigo-600 bg-indigo-600 hover:bg-indigo-700 transition duration-300 flex-shrink-0">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2"
+                        stroke="currentColor" class="w-5 h-5">
+                        <path stroke-linecap="round" stroke-linejoin="round"
+                            d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.874L5.999 12zm0 0h7.5" />
+                    </svg>
+                </button>
+            </div>
+
+        </div>
+
+    </div>
+
+</main>
